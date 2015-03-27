@@ -1,5 +1,7 @@
 A Date Picker Wheel widget that actually adjusts for the different number of days in each months, and even accounts for leap years!
 
+![screenshot](https://github.com/mdsandell/DatePicker/blob/master/screenshot.gif)
+
 ## The Problem
 The traditional PickerWidget from the widget library ([widget.newPickerWheel()](http://docs.coronalabs.com/legacy/api/library/widget/newPickerWheel.html)) is limited, since you can't really modify the contents of the columns once you create it. This presents a problem for picking a date, because months all have a different number of days. The PickerWidget example code walks you through how to use it for a date, but if you follow that example, your end users could end up picking a date that doesn't exist like February 31.
 
