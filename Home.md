@@ -6,7 +6,7 @@ A Date Picker Wheel widget that actually adjusts for the different number of day
 The traditional PickerWidget from the widget library ([widget.newPickerWheel()](http://docs.coronalabs.com/legacy/api/library/widget/newPickerWheel.html)) is limited, since you can't really modify the contents of the columns once you create it. This presents a problem for picking a date, because months all have a different number of days. The PickerWidget example code walks you through how to use it for a date, but if you follow that example, your end users could end up picking a date that doesn't exist like February 31.
 
 ## The Solution
-Now, I'm sure somebody can improve upon what I've started here, but this has worked great for me so far! Using an "enterFrame" Runtime event listener, the widget checks for when the selected month (and year, to account for leap years) has changed. If the number of days in the middle day column needs to be updated, the PickerWidget it uses under the hood is swapped out for a new one, with your date selection maintained.
+Now, I'm sure somebody can improve upon what I've started here, but this has worked great for me so far! Using a timer, the widget checks for when the selected month (and year, to account for leap years) has changed. If the number of days in the middle day column needs to be updated, the PickerWidget it uses under the hood is swapped out for a new one, with your date selection maintained.
 
 ## Adding To Your App
 First, download the [datePickerWheel.lua](https://github.com/mdsandell/DatePicker/blob/master/datePickerWheel.lua) file to your project directory. Then, include the necessary modules in your scene:
@@ -31,13 +31,8 @@ Next, create the widget. If you're using composer, this would likely go in your 
 	datePicker.y = 0
         sceneGroup:insert(datePicker)
 
-You'll need a Runtime event listener to call the datePicker's enterFrame method, so put these bits of code in the appropriate place in your scene. This is what checks if the month (and year, for leap years) has changed and if the day column needs to be updated:
+Clean it up like any other widget when ready:
 
-	-- Setup
-	Runtime:addEventListener("enterFrame", datePicker)
-
-	-- Cleanup
-	Runtime:removeEventListener("enterFrame", datePicker)
 	datePicker:removeSelf()
 	datePicker = nil
 
