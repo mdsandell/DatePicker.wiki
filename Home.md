@@ -7,7 +7,7 @@ The traditional PickerWidget from the widget library ([widget.newPickerWheel()](
 Now, I'm sure somebody can improve upon what I've started here, but this has worked great for me so far! Using an "enterFrame" Runtime event listener, the widget checks for when the selected month (and year, to account for leap years) has changed. If the number of days in the middle day column needs to be updated, the PickerWidget it uses under the hood is swapped out for a new one, with your date selection maintained.
 
 ## Adding To Your App
-First, download the datePickerWheel.lua file to your project directory. Then, include the necessary modules in your scene:
+First, download the [datePickerWheel.lua](https://github.com/mdsandell/DatePicker/blob/master/datePickerWheel.lua) file to your project directory. Then, include the necessary modules in your scene:
 
 	local widget = require("widget")
 	require("datePickerWheel")
@@ -56,4 +56,4 @@ Finally, access the user's selection just like you would with a normal PickerWid
 		displayText.text = values[1].value .. " " .. values[2].value .. ", " .. values[3].value
 	end
 
-Be sure to try out the example.lua scene for a working example. Let me know what you think, and if you have any improvements!
+Be sure to try out the [example.lua](https://github.com/mdsandell/DatePicker/blob/master/example.lua) scene for a working example. Let me know what you think, and if you have any improvements!
